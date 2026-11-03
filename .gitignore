@@ -1,0 +1,16 @@
+# AoC ber att man inte delar sina inputs publikt
+**/input.txt
+!template/input.txt
+.aoc-session
+
+# Clojure / verktyg
+.cpcache/
+.nrepl-port
+.lsp/.cache/
+.clj-kondo/.cache/
+.clj-kondo/*/
+!.clj-kondo/config.edn
+.calva/output-window/
+.calva/repl.calva-repl
+.portal/
+target/
