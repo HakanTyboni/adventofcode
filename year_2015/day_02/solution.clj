@@ -1,4 +1,4 @@
-(ns year-2015.day-01.solution
+(ns year-2015.day-02.solution
   (:require [advent-of-code.util :as u]
             [clojure.string :as str]))
 
