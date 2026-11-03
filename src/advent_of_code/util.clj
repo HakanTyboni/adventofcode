@@ -1,4 +1,4 @@
-(ns adventofcode.util
+(ns advent-of-code.util
   "Gemensamma hjälpfunktioner: input och vanlig parsning."
   (:refer-clojure :exclude [ints])
   (:require [clojure.java.io :as io]
@@ -9,17 +9,19 @@
 
 ;; ---------------------------------------------------------------------------
 ;; År/dag <-> namespace <-> mapp
-;;   adventofcode.2015.1  <->  2015/1/solution.clj
+;;   year-2015.day-01.solution  <->  year_2015/day_01/solution.clj
+
+(defn pad2 [n] (format "%02d" n))
 
 (defn ns->year+day [ns-sym]
-  (let [[_ y d] (re-matches #"adventofcode\.(\d{4})\.(\d+)" (str ns-sym))]
+  (let [[_ y d] (re-matches #"year-(\d{4})\.day-(\d+)\.solution" (str ns-sym))]
     (when y [(parse-long y) (parse-long d)])))
 
-(defn year+day->ns [year day] (symbol (str "adventofcode." year "." day)))
+(defn year+day->ns [year day]
+  (symbol (str "year-" year ".day-" (pad2 day) ".solution")))
 
-(defn day-dir [year day] (io/file (str year) (str day)))
-
-(defn solution-file [year day] (io/file (day-dir year day) "solution.clj"))
+(defn day-dir [year day]
+  (io/file (str "year_" year) (str "day_" (pad2 day))))
 
 ;; ---------------------------------------------------------------------------
 ;; Hämta input från adventofcode.com
@@ -41,7 +43,7 @@
   (or (not (.exists f)) (str/blank? (slurp f))))
 
 (defn fetch!
-  "Laddar ner input till YYYY/D/input.txt om filen saknas eller är tom."
+  "Laddar ner input till year_YYYY/day_DD/input.txt om filen saknas eller är tom."
   [year day]
   (let [f (io/file (day-dir year day) "input.txt")]
     (when (blank-file? f)
@@ -64,7 +66,7 @@
     f))
 
 (defn read-input
-  "Slurpar YYYY/D/input.txt. Är filen tom försöker den först hämta input
+  "Slurpar year_YYYY/day_DD/input.txt. Är filen tom försöker den först hämta input
   från adventofcode.com. Går det inte blir resultatet \"\"."
   [year day]
   (let [f (io/file (day-dir year day) "input.txt")]
@@ -75,12 +77,12 @@
     (if (.exists f) (str/trimr (slurp f)) "")))
 
 (defmacro input
-  "Input för dagen vars namespace makrot används i.
-  I adventofcode.2015.1 slurpar (u/input) alltså 2015/1/input.txt."
+  "Slurpar input.txt bredvid filen som makrot används i.
+  I year-2015.day-01.solution läses alltså year_2015/day_01/input.txt."
   []
   (let [[y d] (ns->year+day (ns-name *ns*))]
     (when-not y
-      (throw (ex-info (str "Namespace " *ns* " ska heta adventofcode.YYYY.D") {})))
+      (throw (ex-info (str "Namespace " *ns* " ska heta year-YYYY.day-DD.solution") {})))
     `(read-input ~y ~d)))
 
 ;; ---------------------------------------------------------------------------

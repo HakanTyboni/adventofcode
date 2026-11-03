@@ -1,4 +1,4 @@
-{:paths ["src"]
+{:paths ["." "src"]
  :deps  {org.clojure/clojure            {:mvn/version "1.12.6"}
          org.clojure/math.combinatorics {:mvn/version "0.3.2"}
          org.clojure/data.priority-map  {:mvn/version "1.2.1"}}
@@ -15,9 +15,9 @@
                        "--interactive"]}
 
   ;; clj -X:run :year 2015 :day 1
-  :run   {:exec-fn adventofcode.runner/run}
+  :run   {:exec-fn advent-of-code.runner/run}
 
   ;; clj -X:test                 (alla)
   ;; clj -X:test :year 2015      (ett år)
   ;; clj -X:test :year 2015 :day 1
-  :test  {:exec-fn adventofcode.runner/test}}}
+  :test  {:exec-fn advent-of-code.runner/test}}}

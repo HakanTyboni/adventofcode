@@ -1,5 +1,5 @@
-(ns adventofcode.YYYY.D
-  (:require [adventofcode.util :as u]))
+(ns year-YYYY.day-DD.solution
+  (:require [advent-of-code.util :as u]))
 
 (def input (u/input))
 

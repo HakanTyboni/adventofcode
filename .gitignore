@@ -7,9 +7,7 @@
 .cpcache/
 .nrepl-port
 .lsp/.cache/
-.clj-kondo/.cache/
-.clj-kondo/*/
-!.clj-kondo/config.edn
+.clj-kondo/
 .calva/output-window/
 .calva/repl.calva-repl
 .portal/

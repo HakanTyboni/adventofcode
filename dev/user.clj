@@ -1,7 +1,7 @@
 (ns user
   "Laddas automatiskt när REPL:en startar med :dev-aliaset."
-  (:require [adventofcode.runner :as runner]
-            [adventofcode.util :as u]))
+  (:require [advent-of-code.runner :as runner]
+            [advent-of-code.util :as u]))
 
 (defn solve!
   "Laddar om och kör del 1 + 2 mot riktig input. (solve! 2015 1)"
@@ -14,7 +14,7 @@
   (runner/test {:year year :day day}))
 
 (defn fetch!
-  "Hämtar input till YYYY/D/input.txt. (fetch! 2015 1)"
+  "Hämtar input till year_YYYY/day_DD/input.txt. (fetch! 2015 1)"
   [year day]
   (u/fetch! year day))
 

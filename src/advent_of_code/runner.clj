@@ -1,18 +1,14 @@
-(ns adventofcode.runner
-  "Laddar YYYY/D/solution.clj och kör lösningar eller tester.
-  Filerna laddas med load-file, eftersom namespace-namnen
-  (adventofcode.2015.1) inte motsvarar sökvägen (2015/1/)."
+(ns advent-of-code.runner
+  "Kör lösningar eller tester för year_YYYY/day_DD/solution.clj."
   (:refer-clojure :exclude [test])
-  (:require [adventofcode.util :as u]
+  (:require [advent-of-code.util :as u]
             [clojure.java.io :as io]
             [clojure.test :as t]))
 
 (defn load-day! [year day]
-  (let [f (u/solution-file year day)]
-    (when-not (.exists f)
-      (throw (ex-info (str "Hittar inte " f) {:year year :day day})))
-    (load-file (str f))
-    (u/year+day->ns year day)))
+  (let [ns-sym (u/year+day->ns year day)]
+    (require ns-sym :reload)
+    ns-sym))
 
 (defn- timed [f]
   (let [start (System/nanoTime)
@@ -40,11 +36,12 @@
   []
   (sort
    (for [ydir  (.listFiles (io/file "."))
-         :when (re-matches #"\d{4}" (.getName ydir))
+         :let  [[_ y] (re-matches #"year_(\d{4})" (.getName ydir))]
+         :when y
          ddir  (.listFiles ydir)
-         :when (re-matches #"\d+" (.getName ddir))
-         :when (.exists (io/file ddir "solution.clj"))]
-     [(parse-long (.getName ydir)) (parse-long (.getName ddir))])))
+         :let  [[_ d] (re-matches #"day_(\d+)" (.getName ddir))]
+         :when (and d (.exists (io/file ddir "solution.clj")))]
+     [(parse-long y) (parse-long d)])))
 
 (defn test
   "Kör tester.  clj -X:test [:year 2015] [:day 1]"

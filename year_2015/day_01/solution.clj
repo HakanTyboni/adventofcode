@@ -1,6 +1,6 @@
-(ns adventofcode.2015.1
-  (:require [adventofcode.util :as u])
-  (:require '[clojure.string :as str]))
+(ns year-2015.day-01.solution
+  (:require [advent-of-code.util :as u]
+            [clojure.string :as str]))
 
 ;(def input (u/input))
 
