@@ -1,8 +1,7 @@
 (ns year-2015.day-02.solution
-  (:require [advent-of-code.util :as u]
-            [clojure.string :as str]))
+  (:require [clojure.string :as str]))
 
-;(def input (u/input))
+(def input (slurp "year_2015/day_02/input.txt"))
 
 
 
@@ -30,6 +29,6 @@
 
 
 
-  (reduce + (map package-feet (parse-content (u/input))))
-  ;(package-feet (reduce + (parse-content (u/input))))
+  (reduce + (map package-feet (parse-content input)))
+  ;(package-feet (reduce + (parse-content input)))
   )

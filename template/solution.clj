@@ -1,7 +1,6 @@
-(ns year-YYYY.day-DD.solution
-  (:require [advent-of-code.util :as u]))
+(ns year-YYYY.day-DD.solution)
 
-(def input (u/input))
+(def input (slurp "year_YYYY/day_DD/input.txt"))
 
 (comment
   )

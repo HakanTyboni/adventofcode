@@ -14,5 +14,5 @@ fi
 
 mkdir -p "year_$year"
 cp -r template "$dir"
-sed -i "s/year-YYYY\.day-DD/year-$year.day-$day/" "$dir/solution.clj"
+sed -i "s/YYYY/$year/g; s/DD/$day/g" "$dir/solution.clj"
 echo "Skapade $dir"

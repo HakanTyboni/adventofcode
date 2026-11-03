@@ -1,7 +1,6 @@
 # AoC ber att man inte delar sina inputs publikt
 **/input.txt
 !template/input.txt
-.aoc-session
 
 # Clojure / verktyg
 .cpcache/

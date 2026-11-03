@@ -1,13 +1,13 @@
 {
   "calva.replConnectSequences": [
     {
-      "name": "AoC (deps.edn :dev)",
+      "name": "AoC (deps.edn)",
       "projectType": "deps.edn",
       "cljsType": "none",
       "autoSelectForJackIn": true,
       "projectRootPath": ["."],
       "menuSelections": {
-        "cljAliases": ["dev"]
+        "cljAliases": []
       }
     }
   ]
