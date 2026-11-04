@@ -6,10 +6,11 @@
 (def input (slurp "year_2015/day_04/input.txt"))
 
 
+(def digest (MessageDigest/getInstance "MD5"))
+
 (defn md5 [text]
-  (let [digest (.digest (MessageDigest/getInstance "MD5")
-                        (.getBytes text "UTF-8"))]
-    (format "%032x" (BigInteger. 1 digest))))
+  (let [hash (.digest digest (.getBytes text "UTF-8"))]
+    (format "%032x" (BigInteger. 1 hash))))
 
 
 (defn lowest-hash [salt, target-prefix]
@@ -31,7 +32,6 @@
   (lowest-hash "yzbqklnj" "00000")
   
   ;part 2
-  (lowest-hash "yzbqklnj" "000000")
-
-
+  (time (lowest-hash "yzbqklnj" "000000")) 
+  
   )
