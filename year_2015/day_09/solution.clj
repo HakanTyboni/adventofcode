@@ -18,7 +18,7 @@
 
 
 
-(defn unique-permutations [items]
+(defn remove-reversed-permutations [items]
   (filter (fn [p] (neg? (compare (first p) (last p))))
           (permutations items)))
 
@@ -27,25 +27,23 @@
 
 ;distance set
 (defn all-distance [input]
-
-  (reduce (fn [dest line]
-            (let [destA (first (clojure.string/split line #" "))
-                  destB (nth (clojure.string/split line #" ") 2)
-                  distace (Integer/parseInt (last (clojure.string/split line #" ")))]
-              (assoc dest (apply str (sort [destA destB])) distace))) {} input))
+  (reduce (fn [distances line]
+            (let [[from _ to _ distance] (clojure.string/split line #" ")]
+              (assoc distances
+                     #{from to}
+                     (Integer/parseInt distance))))
+          {}
+          input))
 
 (defn all-destinations [input]
   (distinct
-   (flatten
-    (reduce (fn [acc line]
-              (let [parts (clojure.string/split line #" ")]
-                (conj acc [(first parts) (nth parts 2)])))
-            []
-            input))))
+   (mapcat (fn [line]
+             (let [parts (clojure.string/split line #" ")]
+               [(first parts) (nth parts 2)]))
+           input)))
 
-
-(defn get-distance [from to distance]
-  (get distance (apply str (sort [from to]))))
+(defn get-distance [from to distances]
+  (get distances #{from to}))
 
 
 (defn set-distance-to-path [all-paths distances]
@@ -62,7 +60,7 @@
 (comment
 
   (def travels-and-distance  (set-distance-to-path
-                              (unique-permutations (all-destinations input))  (all-distance input)))
+                              (remove-reversed-permutations (all-destinations input))  (all-distance input)))
 
   ;part 1
   (str "shortest distance " (second (apply min-key second travels-and-distance)))
