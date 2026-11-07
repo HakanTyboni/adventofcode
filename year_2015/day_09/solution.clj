@@ -28,7 +28,7 @@
 ;distance set
 (defn all-distance [input]
   (reduce (fn [distances line]
-            (let [[from _ to _ distance] (clojure.string/split line #" ")]
+            (let [[from _ to _ distance] (str/split line #" ")]
               (assoc distances
                      #{from to}
                      (Integer/parseInt distance))))
@@ -38,7 +38,7 @@
 (defn all-destinations [input]
   (distinct
    (mapcat (fn [line]
-             (let [parts (clojure.string/split line #" ")]
+             (let [parts (str/split line #" ")]
                [(first parts) (nth parts 2)]))
            input)))
 
