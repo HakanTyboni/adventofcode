@@ -53,34 +53,53 @@
 
 
 
-(defn scale [amounts recipy]
+(defn multiply-with-amount [amounts recipy]
   (map (fn [amount [_ & values]]
-         (map #(* amount %) (take 4 values)))
+         (map #(* amount %) (take 5 values)))
        amounts
        recipy))
 
 
+(defn filter-calories [data]    
+  (if (<= (reduce + (map last data)) 500)
+    (map butlast data)    
+    (repeat 4 (repeat 4 0))
+    )
+  )
+  
+
 (comment
 
-  ;recipy
-
-  (scale (first (splits 100 4)) (recipy input))
-
-
+  ;part 1
   (let [ingredients (recipy input)]
     (apply max
            (map (fn [amount]
-                  (->> (scale amount ingredients)
+                  (->> (multiply-with-amount amount ingredients)
+
+                       (filter-calories)
+
                        (apply map +)
                        (map #(max 0 %))
                        (reduce *)))
                 (splits 100 4))))
 
 
-
+  
+  ;part 2 //filter calories
+  (let [ingredients (recipy input)]
+    (apply max
+           (map (fn [amount]
+                  (->> (multiply-with-amount amount ingredients)  
+                       (filter-calories)  
+                       (apply map +)
+                       (map #(max 0 %))
+                       (reduce *)))
+                (splits 100 4))))
 
 
   (clojure.test/test-var #'recipy)
+
+
 
 
   ;
