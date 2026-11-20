@@ -72,17 +72,19 @@
 
 
   ;part 1 ; :cost 111,
-  (->> (games (get-stats {:hp 100}) boss)
-       (filter :gamer-alive)
-       (sort-by :cost)
-       first)
+  (time
+   (->> (games (get-stats {:hp 100}) boss)
+        (filter :gamer-alive)
+        (sort-by :cost)
+        first))
 
 
   ;part 2 /// ah det var inte boss som köpte utan gamer
-  (->> (games (get-stats {:hp 100}) boss)
-       (remove :gamer-alive)
-       (sort-by :cost >)
-       first)
+  (time
+   (->> (games (get-stats {:hp 100}) boss)
+        (remove :gamer-alive)
+        (sort-by :cost >)
+        first))
 
 
 
