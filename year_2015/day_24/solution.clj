@@ -19,7 +19,7 @@
 
             inner-results
             (cond
-              (= new-total target-weight) #{new-selected}
+              (= new-total target-weight) #{new-selected} ;correct add this
               (< new-total target-weight)
               (divide-by-weight target-weight (rest remaining)
                              new-total
