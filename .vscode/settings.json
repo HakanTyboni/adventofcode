@@ -1,4 +1,7 @@
 {
+  "explorer.compactFolders": false,
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always",
   "calva.replConnectSequences": [
     {
       "name": "AoC (deps.edn)",
